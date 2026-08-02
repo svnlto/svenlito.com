@@ -1,25 +1,38 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code working in this repository.
 
 ## Project
 
-Single-page personal site for svenlito.com, built with Hugo. No theme — the entire site is a single layout (`layouts/index.html`) with inline CSS and vanilla JS. Content lives in `content/_index.md` (front matter only, no body). Deployed to Cloudflare Pages.
+Single-page CV site for svenlito.com, built with Hugo (no theme). One layout
+(`layouts/index.html`) holds the page shell, inline CSS, and email-obfuscation
+JS; sections are composed from partials in `layouts/_partials/`. All CV content
+lives in `data/cv.yaml` and renders via `hugo.Data.cv` — `content/_index.md`
+carries front matter only. Deployed to GitHub Pages via GitHub Actions.
 
 ## Commands
 
 ```bash
-hugo server -D     # local dev server with drafts
-hugo --minify      # production build → public/
+just dev     # hugo server -D (with drafts) — local dev
+just build   # hugo --minify → public/
 ```
 
 ## Dev Environment
 
-Nix flake provides `hugo` and `pre-commit`. Enter with `nix develop` or automatically via direnv.
+devbox provides hugo, node, just, and pre-commit. Auto-loads via direnv
+(`.envrc`), or run `devbox shell`.
 
 ## Architecture
 
-- `hugo.toml` — site config (base URL, minification)
-- `layouts/index.html` — the entire site: markup, styles, and email obfuscation script
-- `content/_index.md` — homepage content entry (title only)
-- No themes, no partials, no JS build step
+- `data/cv.yaml` — all CV content (single source of truth)
+- `layouts/index.html` — page shell, `<head>`, inline CSS, email-reveal script
+- `layouts/_partials/` — section-header, skill-row, experience-entry, earlier-role, oss-entry, tag-group, cert-group
+- `content/_index.md` — front matter only (title)
+- `hugo.toml` — site config; Cloudflare Web Analytics token
+- `static/fonts/` — self-hosted woff2 (no CDN)
+
+## Deploy
+
+Push to `main` → `.github/workflows/deploy.yml` builds with Hugo, then generates
+`public/sven-lito-cv.pdf` from the rendered site (headless Chrome prints
+`/?pdf`), and publishes to GitHub Pages.

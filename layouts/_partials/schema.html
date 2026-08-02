@@ -1,0 +1,78 @@
+{{- /* JSON-LD generated from data/cv.yaml. Email omitted (page obfuscates it). */ -}}
+{{- $cv := hugo.Data.cv -}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+{{- $name := printf "%s %s" $cv.header.wordmark.lead $cv.header.wordmark.accent -}}
+{{- $current := index $cv.experience.items 0 -}}
+
+{{- $tel := "" -}}
+{{- $city := "" -}}
+{{- range $cv.header.contacts -}}
+  {{- if eq .label "TEL" -}}{{- $tel = strings.TrimPrefix "tel:" .href -}}{{- end -}}
+  {{- if eq .label "BASE" -}}{{- $city = trim (index (split .value "→") 1) " " -}}{{- end -}}
+{{- end -}}
+
+{{- $knows := slice -}}
+{{- range $cv.capabilities.skills -}}{{- $knows = $knows | append .name -}}{{- end -}}
+{{- range $cv.stack.groups -}}{{- range .tags -}}{{- $knows = $knows | append . -}}{{- end -}}{{- end -}}
+{{- $knows = uniq $knows -}}
+
+{{- $cd := split $current.dates "—" -}}
+{{- $worksFor := dict
+  "@type" "OrganizationRole"
+  "roleName" $current.title
+  "startDate" (string (partial "schema-date.html" (index $cd 0)))
+  "worksFor" (dict "@type" "Organization" "name" $current.company "location" (dict "@type" "Place" "name" $current.location)) -}}
+
+{{- $alumni := slice -}}
+{{- range after 1 $cv.experience.items -}}
+  {{- $d := split .dates "—" -}}
+  {{- $r := dict "@type" "OrganizationRole" "roleName" .title "startDate" (string (partial "schema-date.html" (index $d 0))) "alumniOf" (dict "@type" "Organization" "name" .company "location" (dict "@type" "Place" "name" .location)) -}}
+  {{- $e := string (partial "schema-date.html" (index $d 1)) -}}
+  {{- if $e -}}{{- $r = merge $r (dict "endDate" $e) -}}{{- end -}}
+  {{- $alumni = $alumni | append $r -}}
+{{- end -}}
+{{- range $cv.earlier.items -}}
+  {{- $d := split .years "—" -}}
+  {{- $r := dict "@type" "OrganizationRole" "roleName" .title "startDate" (string (partial "schema-date.html" (index $d 0))) "alumniOf" (dict "@type" "Organization" "name" .org "location" (dict "@type" "Place" "name" .location)) -}}
+  {{- $e := string (partial "schema-date.html" (index $d 1)) -}}
+  {{- if $e -}}{{- $r = merge $r (dict "endDate" $e) -}}{{- end -}}
+  {{- $alumni = $alumni | append $r -}}
+{{- end -}}
+
+{{- $creds := slice -}}
+{{- range $cv.learning.groups -}}{{- range .items -}}{{- $creds = $creds | append (dict "@type" "EducationalOccupationalCredential" "name" .name "description" .meta) -}}{{- end -}}{{- end -}}
+
+{{- $oss := slice -}}
+{{- range $cv.community.items -}}{{- $oss = $oss | append (dict "@type" "SoftwareSourceCode" "name" .name "description" (printf "%s. %s" .role .desc)) -}}{{- end -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#person" $base)
+  "name" $name
+  "givenName" $cv.header.wordmark.lead
+  "familyName" $cv.header.wordmark.accent
+  "url" site.BaseURL
+  "jobTitle" $current.title
+  "description" $cv.profile.quote
+  "address" (dict "@type" "PostalAddress" "addressLocality" $city "addressCountry" "TH")
+  "knowsAbout" $knows
+  "worksFor" $worksFor
+  "alumniOf" $alumni
+  "hasCredential" $creds
+  "subjectOf" $oss -}}
+{{- if $tel -}}{{- $person = merge $person (dict "telephone" $tel) -}}{{- end -}}
+
+{{- $page := dict
+  "@type" "ProfilePage"
+  "@id" (printf "%s#profilepage" $base)
+  "url" site.BaseURL
+  "name" (printf "%s — Curriculum Vitae" $name)
+  "description" $cv.profile.quote
+  "inLanguage" "en-GB"
+  "dateModified" (now.Format "2006-01-02")
+  "mainEntity" (dict "@id" (printf "%s#person" $base)) -}}
+
+{{- $schema := dict "@context" "https://schema.org" "@graph" (slice $page $person) -}}
+<script type="application/ld+json">
+{{ $schema | jsonify (dict "indent" "  ") | safeJS }}
+</script>

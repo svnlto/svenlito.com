@@ -4,11 +4,21 @@ header:
   subtitle: "Engineering leadership · hands-on platform & cloud"
   tagline: "Director-level by experience. Happy to lead, happy to build."
   contacts:
-    - { label: "EMAIL", value: "me@svenlito.com", href: "mailto:me@svenlito.com", obfuscate: true }
+    - {
+        label: "EMAIL",
+        value: "me@svenlito.com",
+        href: "mailto:me@svenlito.com",
+        obfuscate: true,
+      }
     - { label: "TEL", value: "+66 994 324 023", href: "tel:+66994324023" }
     - { label: "BASE", value: "Munich → Bangkok" }
     - { label: "WEB", value: "svenlito.com", href: "https://svenlito.com" }
-    - { label: "PDF", value: "Download CV", href: "/sven-lito-cv.pdf", download: true }
+    - {
+        label: "PDF",
+        value: "Download CV",
+        href: "/sven-lito-cv.pdf",
+        download: true,
+      }
   availability:
     text: "OPEN TO ENGINEERING LEADERSHIP AND SENIOR PLATFORM ROLES"
     locations: "BANGKOK · APAC · EU · REMOTE"
@@ -25,6 +35,7 @@ capabilities:
     - { name: "Cloud Architecture (AWS / GCP / Azure)", level: 1.0 }
     - { name: "DevSecOps Implementation", level: 1.0 }
     - { name: "Platform Engineering", level: 1.0 }
+    - { name: "Agentic Engineering & AI Tooling", level: 1.0 }
     - { name: "Strategic Planning", level: 0.8 }
     - { name: "Cost Optimization", level: 1.0 }
     - { name: "Zero Trust Security", level: 0.8 }
@@ -97,35 +108,158 @@ experience:
 earlier:
   annotation: "From systems administration to architecture."
   items:
-    - { years: "2016 — 2018", title: "Technology Specialist & Team Lead", org: "MCKINSEY & CO", location: "JAKARTA" }
-    - { years: "2014 — 2016", title: "Software Architect", org: "MCKINSEY DIGITAL LABS", location: "BERLIN" }
-    - { years: "2012 — 2014", title: "DevOps Engineer", org: "TELEKOM INNOVATION LABS", location: "BERLIN" }
-    - { years: "2008 — 2012", title: "Senior JavaScript Developer", org: "VARIOUS COMPANIES", location: "LONDON / BERLIN" }
-    - { years: "1999 — 2008", title: "Systems Administrator", org: "MUNICH RE GROUP, UPS", location: "MUNICH" }
+    - {
+        years: "2016 — 2018",
+        title: "Technology Specialist & Team Lead",
+        org: "MCKINSEY & CO",
+        location: "JAKARTA",
+      }
+    - {
+        years: "2014 — 2016",
+        title: "Software Architect",
+        org: "MCKINSEY DIGITAL LABS",
+        location: "BERLIN",
+      }
+    - {
+        years: "2012 — 2014",
+        title: "DevOps Engineer",
+        org: "TELEKOM INNOVATION LABS",
+        location: "BERLIN",
+      }
+    - {
+        years: "2008 — 2012",
+        title: "Senior JavaScript Developer",
+        org: "VARIOUS COMPANIES",
+        location: "LONDON / BERLIN",
+      }
+    - {
+        years: "1999 — 2008",
+        title: "Systems Administrator",
+        org: "MUNICH RE GROUP, UPS",
+        location: "MUNICH",
+      }
 
 community:
   annotation: "Selected, maintained, or co-created."
   items:
-    - { role: "CREATOR · MAINTAINER", name: "terraform-aws-eventbridge", desc: "official module under terraform-aws-modules. Simplifies AWS EventBridge resource management and is widely adopted across the Terraform community." }
-    - { role: "CORE CONTRIBUTOR", name: "Formidable (node-formidable)", desc: "one of the most widely-used Node.js libraries for parsing multipart form data, with 13M+ weekly downloads." }
-    - { role: "CONTRIBUTOR", name: "Apache CouchDB Nano", desc: "the official Apache CouchDB client library for Node.js." }
-    - { role: "CORE TEAM", name: "Hoodie", desc: "offline-first JavaScript backend framework that pioneered the \"no-backend\" movement." }
+    - {
+        role: "CREATOR · MAINTAINER",
+        name: "terraform-aws-eventbridge",
+        desc: "official module under terraform-aws-modules. Simplifies AWS EventBridge resource management and is widely adopted across the Terraform community.",
+      }
+    - {
+        role: "CORE CONTRIBUTOR",
+        name: "Formidable (node-formidable)",
+        desc: "one of the most widely-used Node.js libraries for parsing multipart form data, with 13M+ weekly downloads.",
+      }
+    - {
+        role: "CONTRIBUTOR",
+        name: "Apache CouchDB Nano",
+        desc: "the official Apache CouchDB client library for Node.js.",
+      }
+    - {
+        role: "CORE TEAM",
+        name: "Hoodie",
+        desc: 'offline-first JavaScript backend framework that pioneered the "no-backend" movement.',
+      }
 
 stack:
   annotation: "Tools used in production at scale."
   groups:
     - heading: "CLOUD & INFRASTRUCTURE"
       sublabel: "AWS · GCP · AZURE · IAC"
-      tags: ["AWS","EC2","ECS","EKS","Lambda","RDS","S3","CloudFormation","IAM","VPC","GCP","GKE","Cloud Run","BigQuery","Pub/Sub","Azure","AKS","Azure DevOps","Terraform","Pulumi","Kubernetes","Docker","Nomad"]
+      tags:
+        [
+          "AWS",
+          "EC2",
+          "ECS",
+          "EKS",
+          "Lambda",
+          "RDS",
+          "S3",
+          "CloudFormation",
+          "IAM",
+          "VPC",
+          "GCP",
+          "GKE",
+          "Cloud Run",
+          "BigQuery",
+          "Pub/Sub",
+          "Azure",
+          "AKS",
+          "Azure DevOps",
+          "Terraform",
+          "Pulumi",
+          "Kubernetes",
+          "Docker",
+          "Nomad",
+        ]
     - heading: "DEVSECOPS & AUTOMATION"
       sublabel: "CI/CD · SECURITY · OBSERVABILITY"
-      tags: ["GitHub Actions","GitLab CI","Jenkins","ArgoCD","Zero Trust","OWASP","HashiCorp Vault","Okta","Datadog","Prometheus","Grafana","ELK","Istio","Consul"]
+      tags:
+        [
+          "GitHub Actions",
+          "GitLab CI",
+          "Jenkins",
+          "ArgoCD",
+          "Zero Trust",
+          "OWASP",
+          "HashiCorp Vault",
+          "Okta",
+          "Datadog",
+          "Prometheus",
+          "Grafana",
+          "ELK",
+          "Istio",
+          "Consul",
+        ]
     - heading: "DEVELOPMENT"
       sublabel: "LANGUAGES · FRAMEWORKS · DATA"
-      tags: ["JavaScript / TypeScript","Go","Python","Ruby","Node.js","React","Next.js","FastAPI","Rails","PostgreSQL","MySQL","MongoDB","Redis","Kafka","Microservices","Event-Driven","Serverless","Temporal"]
+      tags:
+        [
+          "JavaScript / TypeScript",
+          "Go",
+          "Python",
+          "Ruby",
+          "Node.js",
+          "React",
+          "Next.js",
+          "FastAPI",
+          "Rails",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "Redis",
+          "Kafka",
+          "Microservices",
+          "Event-Driven",
+          "Serverless",
+        ]
     - heading: "DATA & ML INFRASTRUCTURE"
       sublabel: "INGEST · TRANSFORM · MLOPS"
-      tags: ["AWS Glue","Lake Formation","Airbyte","dbt","Dagster","ML Pipelines","Inference Infra","Warehouse Tuning"]
+      tags:
+        [
+          "AWS Glue",
+          "Lake Formation",
+          "Airbyte",
+          "dbt",
+          "Dagster",
+          "ML Pipelines",
+          "Inference Infra",
+          "Warehouse Tuning",
+        ]
+    - heading: "AGENTIC ENGINEERING"
+      sublabel: "LLM TOOLING · AGENTS · EVAL"
+      tags:
+        [
+          "Claude Code",
+          "Claude Code Skills",
+          "Subagent Orchestration",
+          "Agent Evaluation",
+          "Context Engineering",
+          "Claude API",
+          "Temporal",
+        ]
 
 learning:
   annotation: "Continuous practice. Always shipping."
@@ -134,7 +268,10 @@ learning:
       items:
         - { name: "Building with the Claude API", meta: "Anthropic, 2025" }
         - { name: "Claude Code in Action", meta: "Anthropic, 2025" }
-        - { name: "Model Context Protocol: Introduction & Advanced Topics", meta: "Anthropic, 2025" }
+        - {
+            name: "Model Context Protocol: Introduction & Advanced Topics",
+            meta: "Anthropic, 2025",
+          }
         - { name: "HashiCorp Certified: Terraform Associate", meta: "2021" }
     - label: "DATA ENGINEERING"
       items:
@@ -142,6 +279,12 @@ learning:
         - { name: "Data Engineering with Python", meta: "DataCamp, 2022–2023" }
     - label: "CONTINUOUS LEARNING"
       items:
-        - { name: "Advanced Node.js, TypeScript, Vue.js", meta: "LinkedIn Learning, 2019" }
-        - { name: "Web Development with Elixir & Advanced OTP", meta: "Udemy, 2019" }
+        - {
+            name: "Advanced Node.js, TypeScript, Vue.js",
+            meta: "LinkedIn Learning, 2019",
+          }
+        - {
+            name: "Web Development with Elixir & Advanced OTP",
+            meta: "Udemy, 2019",
+          }
         - { name: "Harvard Extension School — CS50 Courses", meta: "2008" }

@@ -1,0 +1,12 @@
+{{- /* "Mar 2026" -> "2026-03", "2016" -> "2016", "Present"/"" -> "" */ -}}
+{{- $s := trim . " " -}}
+{{- $months := dict "Jan" "01" "Feb" "02" "Mar" "03" "Apr" "04" "May" "05" "Jun" "06" "Jul" "07" "Aug" "08" "Sep" "09" "Oct" "10" "Nov" "11" "Dec" "12" -}}
+{{- if or (eq $s "Present") (eq $s "") -}}
+{{- else -}}
+  {{- $p := split $s " " -}}
+  {{- if and (eq (len $p) 2) (index $months (index $p 0)) -}}
+    {{- printf "%s-%s" (index $p 1) (index $months (index $p 0)) -}}
+  {{- else -}}
+    {{- $s -}}
+  {{- end -}}
+{{- end -}}
