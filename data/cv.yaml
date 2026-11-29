@@ -28,8 +28,8 @@ header:
 
 profile:
   annotation: "Engineering leadership since 1999."
-  quote: "Engineering leader with two decades of experience building cloud platforms and the teams that run them — comfortable in the org chart and comfortable in a terminal."
-  body: "Deep, current expertise across AWS, GCP & Azure, infrastructure as code, DevSecOps, and platform engineering. I've led organisations as Director and Head of Engineering, and I'm equally happy in a senior individual-contributor or staff platform role. The work matters more than the title — what I look for is a team that takes craft seriously and a problem worth solving."
+  quote: "Engineering leader with two decades building cloud platforms and the teams that run them — at home in the org chart and in a terminal."
+  body: "Deep, current expertise in cloud (AWS, GCP, Azure), infrastructure as code, DevSecOps, and platform engineering. I have led organisations as Director and Head of Engineering, and I am as happy in a senior individual-contributor or staff platform role. The work matters more than the title: I look for a team that takes craft seriously and a problem worth solving."
 
 capabilities:
   annotation: "Calibrated against recent work."
@@ -53,8 +53,8 @@ experience:
       company: "MSG Services GmbH"
       descriptor: "ENTERPRISE IT CONSULTING"
       body:
-        - "Building and operating an internal Platform-as-a-Service — codifying the cloud estate as Infrastructure as Code, designing the developer platform, and shaping the delivery pipelines that engineering teams across the organisation depend on."
-        - "Hands-on across Terraform, Kubernetes, and CI/CD foundations, with a focus on operating model, governance, and DevSecOps maturity inside a regulated enterprise environment."
+        - "Building and operating an internal Platform-as-a-Service: codifying the cloud estate as Infrastructure as Code, designing the developer platform, and shaping the delivery pipelines engineering teams across the organisation depend on."
+        - "Hands-on with Terraform, Kubernetes, and CI/CD, focused on operating model, governance, and DevSecOps maturity in a regulated enterprise."
         - "Authored the platform's SRE and observability strategy on Datadog — SLOs, error budgets, and incident response."
     - dates: "Apr 2025 — Mar 2026"
       location: "LONDON / UK · REMOTE"
@@ -63,50 +63,50 @@ experience:
       company: "Troposphere"
       descriptor: "DEVOPS CONSULTANCY"
       body:
-        - "Founded and operated a DevOps consultancy helping organisations modernise cloud infrastructure and engineering practices — service offerings rooted in AWS / GCP, platform engineering, IaC, and DevSecOps transformation across fintech, e-commerce, and SaaS clients before transitioning the practice in early 2026."
+        - "Founded and ran a DevOps consultancy that helped fintech, e-commerce, and SaaS clients modernise their cloud infrastructure and engineering practice: AWS and GCP, platform engineering, infrastructure as code, and DevSecOps transformation. Wound the practice down in early 2026."
     - dates: "Mar 2024 — Nov 2024"
       location: "BANGKOK / TH"
       title: "Senior DevSecOps Engineer"
       company: "Snocko"
       descriptor: "CLOUD SECURITY"
       body:
-        - "Led cloud security and infrastructure transformation on AWS — architected an account strategy following the Well-Architected Framework, implemented zero-trust identity and network segmentation across 50+ microservices, and rolled out Okta SSO to 200+ users. Materially reduced security incidents and infrastructure costs."
+        - "Led the cloud security and infrastructure transformation on AWS: designed an account strategy on the Well-Architected Framework, implemented zero-trust identity and network segmentation across 50+ microservices, and rolled out Okta SSO to 200+ users. Cut both security incidents and infrastructure costs."
     - dates: "Aug 2023 — Dec 2023"
       location: "BANGKOK / TH"
       title: "Developer Productivity Lead"
       company: "VeVe"
       descriptor: "DIGITAL COLLECTIBLES"
       body:
-        - "Established a Developer Productivity strategy that materially increased team velocity in four months. Built a self-service infrastructure platform on the HashiCorp stack (Terraform, Consul, Nomad), enabling five development teams to provision infrastructure autonomously — reducing provisioning from days to minutes."
+        - "Set a developer-productivity strategy that raised team velocity within four months. Built a self-service platform on the HashiCorp stack (Terraform, Consul, Nomad) that let five teams provision their own infrastructure in minutes instead of days."
     - dates: "Oct 2020 — Aug 2023"
       location: "BANGKOK / TH"
       title: "Head of Engineering"
       company: "Pomelo Fashion"
       descriptor: "ASIA-LEADING FASHION TECH"
       body:
-        - "Led a diverse engineering organisation across multiple specialised teams through a sustained period of growth. Implemented an OKR framework that moved reliability, deployment cadence, and recovery time in the right direction, and established an engineering culture through structured mentorship, technical guilds, continuous deployment, IaC, and comprehensive observability."
-        - "Led architectural work across data and ML — ingestion pipelines on AWS Glue and Lake Formation, modernised with Dagster, Airbyte, and dbt; end-to-end ML infrastructure streamlining data science workflows from local development to production inference."
+        - "Led a multi-team engineering organisation through sustained growth. Introduced OKRs that improved reliability, deployment cadence, and recovery time, and built an engineering culture on mentorship, technical guilds, continuous deployment, infrastructure as code, and observability."
+        - "Led data and ML architecture: ingestion pipelines on AWS Glue and Lake Formation, modernised with Dagster, Airbyte, and dbt, and ML infrastructure that carried data science work from local development to production inference."
     - dates: "Nov 2019 — Oct 2020"
       location: "BANGKOK / TH"
       title: "Director of Engineering"
       company: "Pomelo Fashion"
       descriptor: "ASIA-LEADING FASHION TECH"
       body:
-        - "Introduced DevOps culture and practices across the engineering organisation — lifting deployment from a monthly cadence to ordinary daily work, with production incidents falling alongside. Built and launched a dedicated platform engineering team whose shared services and internal tooling accelerated feature delivery across product teams."
+        - "Introduced DevOps practice across engineering: deployments went from monthly to daily, and production incidents fell. Built a platform engineering team whose shared services and internal tooling sped up feature delivery across product teams."
     - dates: "Apr 2019 — Jul 2019"
       location: "BANGKOK / TH"
       title: "Principal Software Developer"
       company: "Nimble"
       descriptor: "LOYALTY PLATFORMS"
       body:
-        - "Led the architecture and technical design of a client loyalty platform, translating business requirements into scalable technical solutions and executing a Ruby-on-Rails-to-cloud-native migration that improved reliability and reduced operational overhead."
+        - "Led architecture and technical design for a client's loyalty platform, and migrated it from Ruby on Rails to a cloud-native stack, improving reliability and cutting operational overhead."
     - dates: "Jan 2018 — Jul 2018"
       location: "BANGKOK / TH"
       title: "Lead Software Developer"
       company: "GuardRails"
       descriptor: "APPLICATION SECURITY"
       body:
-        - "Designed security-scanning microservices that processed large volumes of repositories daily across GitHub, GitLab, and Bitbucket — optimised through caching, parallelism, and efficient data structures so detection happened in seconds rather than hours."
+        - "Designed security-scanning microservices that checked repositories on GitHub, GitLab, and Bitbucket daily, using caching, parallelism, and efficient data structures to find issues in seconds instead of hours."
 
 earlier:
   annotation: "From systems administration to architecture."
@@ -149,12 +149,12 @@ community:
     - {
         role: "CREATOR · MAINTAINER",
         name: "terraform-aws-eventbridge",
-        desc: "official module under terraform-aws-modules. Simplifies AWS EventBridge resource management and is widely adopted across the Terraform community.",
+        desc: "official terraform-aws-modules module for AWS EventBridge, widely used across the Terraform community.",
       }
     - {
         role: "CORE CONTRIBUTOR",
         name: "Formidable (node-formidable)",
-        desc: "one of the most widely-used Node.js libraries for parsing multipart form data, with 13M+ weekly downloads.",
+        desc: "multipart form-data parser for Node.js, with 13M+ weekly downloads.",
       }
     - {
         role: "CONTRIBUTOR",
