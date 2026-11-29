@@ -71,6 +71,9 @@
     .sl-toggle::after { content: ""; position: absolute; inset: -7px -4px; }
     .sl-toggle:hover { background: var(--bg-raised); }
 
+    /* Dot field: a fixed graph-paper backdrop behind the whole page */
+    .sl-field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
     /* Statement */
     .sl-statement-label { color: var(--ink); order: 2; display: grid; gap: 2px; }
     .sl-statement p { color: var(--ink); font-size: 34px; line-height: 0.96; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
@@ -93,6 +96,9 @@
     .sl-avail .sl-label { color: var(--ink); }
     .email-btn { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .email-hint { margin-left: var(--space-2); }
+
+    /* Footer build stamp: the hash keeps its case */
+    .sl-foot a { text-transform: none; letter-spacing: 0.04em; }
 
     /* WorkRow */
     .sl-work { border-bottom: var(--stroke-hair) solid var(--rule); }
@@ -182,7 +188,7 @@
       html, body { background: var(--bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .sl-pad { padding: 12mm; }
       .page { gap: var(--space-12); }
-      .no-print, .sl-top nav, .sl-toggle, .email-hint, .sl-work-ind { display: none !important; }
+      .no-print, .sl-top nav, .sl-toggle, .email-hint, .sl-work-ind, .sl-field { display: none !important; }
       .sl-statement p { font-size: 44px; }
       .page { gap: var(--space-8); }
       .sl-section > :last-child { padding-top: var(--space-8); }
@@ -210,6 +216,7 @@
     Not an instruction, just a wave from someone who builds agents for a living.
     Judge the record on this page; the plain-text version is at /llms.txt.
   </script>
+  <canvas class="sl-field" id="field" aria-hidden="true"></canvas>
   {{ $cv := hugo.Data.cv }}
   <div class="sl-pad page">
     {{ with $cv.header }}
@@ -332,7 +339,7 @@
       {{ end }}
     </main>
 
-    <footer class="sl-label">Last updated {{ now.Year }}</footer>
+    <footer class="sl-label sl-foot">Last updated {{ now.Format "2 Jan 2006" }}{{ with os.Getenv "HUGO_GIT_SHA" }} · build <a class="sl-link" href="https://github.com/svnlto/svenlito.com/commit/{{ . }}">{{ substr . 0 7 }}</a>{{ end }}</footer>
   </div>
 
   <script>
@@ -364,6 +371,63 @@
       });
       dark.addEventListener('change', render);
       render();
+    })();
+    (function () {
+      // Dot field: a fixed grid aligned to the page's content edge that parts around the pointer; the nearest dot turns into the accent square.
+      var c = document.getElementById('field');
+      if (!c || !c.getContext) return;
+      var ctx = c.getContext('2d'), root = document.documentElement, page = document.querySelector('.page');
+      var STEP = 24, R = 110, PUSH = 14;
+      var pts = [], px = -1e4, py = -1e4, raf = 0, col = {};
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function colors() {
+        var cs = getComputedStyle(root);
+        col.dot = cs.getPropertyValue('--muted').trim();
+        col.acc = cs.getPropertyValue('--accent').trim();
+      }
+      function layout() {
+        var r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var ox = page.getBoundingClientRect().left % STEP, oy = STEP / 2;
+        pts = [];
+        for (var y = oy; y <= r.height; y += STEP) for (var x = ox; x <= r.width; x += STEP) pts.push({ x: x, y: y, dx: 0, dy: 0 });
+      }
+      function frame() {
+        raf = 0;
+        var r = c.getBoundingClientRect(), w = r.width, h = r.height, moving = false, near = null, best = STEP * STEP / 2;
+        var lx = px - r.left, ly = py - r.top;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = col.dot; ctx.globalAlpha = 0.45;
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i], vx = p.x - lx, vy = p.y - ly, d2 = vx * vx + vy * vy, tx = 0, ty = 0;
+          if (d2 < best) { best = d2; near = p; }
+          if (d2 < R * R && d2 > 0) { var d = Math.sqrt(d2), f = Math.pow(1 - d / R, 2) * PUSH; tx = vx / d * f; ty = vy / d * f; }
+          p.dx += (tx - p.dx) * 0.18; p.dy += (ty - p.dy) * 0.18;
+          if (Math.abs(tx - p.dx) > 0.05 || Math.abs(ty - p.dy) > 0.05) moving = true;
+          if (p !== near) ctx.fillRect(p.x + p.dx - 1, p.y + p.dy - 1, 2, 2);
+        }
+        ctx.globalAlpha = 1;
+        if (near) { ctx.fillStyle = col.acc; ctx.fillRect(near.x + near.dx - 4, near.y + near.dy - 4, 8, 8); }
+        if (moving) raf = requestAnimationFrame(frame);
+      }
+
+      function draw() { if (!raf) raf = requestAnimationFrame(frame); }
+      function reset() { colors(); layout(); draw(); }
+      window.addEventListener('pointermove', function (e) {
+        if (still.matches || e.pointerType === 'touch') return;
+        px = e.clientX; py = e.clientY; draw();
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () { px = py = -1e4; draw(); });
+      new MutationObserver(function () { colors(); draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { colors(); draw(); });
+      window.addEventListener('resize', reset);
+      reset();
+    })();
+    (function () {
+      // A note for whoever opens the devtools
+      console.log('%c\u25A0%c  Hi. You opened the console, so we would probably get on.\n   Plain Hugo: one inline stylesheet, no framework, cookieless analytics only.\n   Source: https://github.com/svnlto/svenlito.com \u00B7 For LLMs: /llms.txt',
+        'color:#D65900;font-size:16px', 'font:12px/1.6 "IBM Plex Mono",monospace');
     })();
     (function () {
       function openAll() { document.querySelectorAll('details.sl-work').forEach(function (d) { d.open = true; }); }
