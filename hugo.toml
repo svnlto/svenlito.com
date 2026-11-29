@@ -13,3 +13,12 @@ title = "Sven Lito"
 
 [minify]
   minifyOutput = true
+
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "llms"]
