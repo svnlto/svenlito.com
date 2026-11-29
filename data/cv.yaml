@@ -3,6 +3,9 @@ header:
   wordmark: { lead: "Sven", accent: "Lito" }
   subtitle: "Engineering leadership · hands-on platform & cloud"
   tagline: "Director-level by experience. Happy to lead, happy to build."
+  statement: "I build cloud platforms and the teams that run them."
+  label: ["Engineering leader", "Munich → Bangkok"]
+  open: "Open to roles"
   contacts:
     - {
         label: "EMAIL",
@@ -47,7 +50,7 @@ experience:
       present: true
       location: "ISMANING / DE · HYBRID"
       title: "Lead IT Consultant"
-      company: "MSG SERVICES GMBH"
+      company: "MSG Services GmbH"
       descriptor: "ENTERPRISE IT CONSULTING"
       body:
         - "Building and operating an internal Platform-as-a-Service — codifying the cloud estate as Infrastructure as Code, designing the developer platform, and shaping the delivery pipelines that engineering teams across the organisation depend on."
@@ -57,28 +60,28 @@ experience:
       location: "LONDON / UK · REMOTE"
       title: "Managing Director"
       accent: "Founder"
-      company: "TROPOSPHERE"
+      company: "Troposphere"
       descriptor: "DEVOPS CONSULTANCY"
       body:
         - "Founded and operated a DevOps consultancy helping organisations modernise cloud infrastructure and engineering practices — service offerings rooted in AWS / GCP, platform engineering, IaC, and DevSecOps transformation across fintech, e-commerce, and SaaS clients before transitioning the practice in early 2026."
     - dates: "Mar 2024 — Nov 2024"
       location: "BANGKOK / TH"
       title: "Senior DevSecOps Engineer"
-      company: "SNOCKO"
+      company: "Snocko"
       descriptor: "CLOUD SECURITY"
       body:
         - "Led cloud security and infrastructure transformation on AWS — architected an account strategy following the Well-Architected Framework, implemented zero-trust identity and network segmentation across 50+ microservices, and rolled out Okta SSO to 200+ users. Materially reduced security incidents and infrastructure costs."
     - dates: "Aug 2023 — Dec 2023"
       location: "BANGKOK / TH"
       title: "Developer Productivity Lead"
-      company: "VEVE"
+      company: "VeVe"
       descriptor: "DIGITAL COLLECTIBLES"
       body:
         - "Established a Developer Productivity strategy that materially increased team velocity in four months. Built a self-service infrastructure platform on the HashiCorp stack (Terraform, Consul, Nomad), enabling five development teams to provision infrastructure autonomously — reducing provisioning from days to minutes."
     - dates: "Oct 2020 — Aug 2023"
       location: "BANGKOK / TH"
       title: "Head of Engineering"
-      company: "POMELO FASHION"
+      company: "Pomelo Fashion"
       descriptor: "ASIA-LEADING FASHION TECH"
       body:
         - "Led a diverse engineering organisation across multiple specialised teams through a sustained period of growth. Implemented an OKR framework that moved reliability, deployment cadence, and recovery time in the right direction, and established an engineering culture through structured mentorship, technical guilds, continuous deployment, IaC, and comprehensive observability."
@@ -86,56 +89,57 @@ experience:
     - dates: "Nov 2019 — Oct 2020"
       location: "BANGKOK / TH"
       title: "Director of Engineering"
-      company: "POMELO FASHION"
+      company: "Pomelo Fashion"
       descriptor: "ASIA-LEADING FASHION TECH"
       body:
         - "Introduced DevOps culture and practices across the engineering organisation — lifting deployment from a monthly cadence to ordinary daily work, with production incidents falling alongside. Built and launched a dedicated platform engineering team whose shared services and internal tooling accelerated feature delivery across product teams."
     - dates: "Apr 2019 — Jul 2019"
       location: "BANGKOK / TH"
       title: "Principal Software Developer"
-      company: "NIMBLE"
+      company: "Nimble"
       descriptor: "LOYALTY PLATFORMS"
       body:
         - "Led the architecture and technical design of a client loyalty platform, translating business requirements into scalable technical solutions and executing a Ruby-on-Rails-to-cloud-native migration that improved reliability and reduced operational overhead."
     - dates: "Jan 2018 — Jul 2018"
       location: "BANGKOK / TH"
       title: "Lead Software Developer"
-      company: "GUARDRAILS"
+      company: "GuardRails"
       descriptor: "APPLICATION SECURITY"
       body:
         - "Designed security-scanning microservices that processed large volumes of repositories daily across GitHub, GitLab, and Bitbucket — optimised through caching, parallelism, and efficient data structures so detection happened in seconds rather than hours."
 
 earlier:
   annotation: "From systems administration to architecture."
+  note: "Engagements contracted through Svenlito Software Ltd."
   items:
     - {
         years: "2016 — 2018",
         title: "Technology Specialist & Team Lead",
-        org: "MCKINSEY & CO",
+        org: "McKinsey & Co",
         location: "JAKARTA",
       }
     - {
         years: "2014 — 2016",
         title: "Software Architect",
-        org: "MCKINSEY DIGITAL LABS",
+        org: "McKinsey Digital Labs",
         location: "BERLIN",
       }
     - {
         years: "2012 — 2014",
         title: "DevOps Engineer",
-        org: "TELEKOM INNOVATION LABS",
+        org: "Telekom Innovation Labs",
         location: "BERLIN",
       }
     - {
         years: "2008 — 2012",
         title: "Senior JavaScript Developer",
-        org: "VARIOUS COMPANIES",
+        org: "Various companies",
         location: "LONDON / BERLIN",
       }
     - {
         years: "1999 — 2008",
         title: "Systems Administrator",
-        org: "MUNICH RE GROUP, UPS",
+        org: "Munich Re Group, UPS",
         location: "MUNICH",
       }
 
@@ -166,7 +170,7 @@ community:
 stack:
   annotation: "Tools used in production at scale."
   groups:
-    - heading: "CLOUD & INFRASTRUCTURE"
+    - heading: "Cloud & Infrastructure"
       sublabel: "AWS · GCP · AZURE · IAC"
       tags:
         [
@@ -194,7 +198,7 @@ stack:
           "Docker",
           "Nomad",
         ]
-    - heading: "DEVSECOPS & AUTOMATION"
+    - heading: "DevSecOps & Automation"
       sublabel: "CI/CD · SECURITY · OBSERVABILITY"
       tags:
         [
@@ -213,7 +217,7 @@ stack:
           "Istio",
           "Consul",
         ]
-    - heading: "DEVELOPMENT"
+    - heading: "Development"
       sublabel: "LANGUAGES · FRAMEWORKS · DATA"
       tags:
         [
@@ -235,7 +239,7 @@ stack:
           "Event-Driven",
           "Serverless",
         ]
-    - heading: "DATA & ML INFRASTRUCTURE"
+    - heading: "Data & ML Infrastructure"
       sublabel: "INGEST · TRANSFORM · MLOPS"
       tags:
         [
@@ -248,7 +252,7 @@ stack:
           "Inference Infra",
           "Warehouse Tuning",
         ]
-    - heading: "AGENTIC ENGINEERING"
+    - heading: "Agentic Engineering"
       sublabel: "LLM TOOLING · AGENTS · EVAL"
       tags:
         [

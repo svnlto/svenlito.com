@@ -1,5 +1,5 @@
 baseURL = "https://svenlito.com"
-languageCode = "en-uk"
+locale = "en-GB"
 title = "Sven Lito"
 
 [taxonomies]

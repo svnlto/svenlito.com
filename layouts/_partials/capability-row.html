@@ -1,0 +1,6 @@
+{{ $on := int (math.Round (mul .skill.level 5)) }}
+<div class="sl-cap">
+  <span class="sl-meta">{{ printf "%02d" .i }}</span>
+  <span class="sl-cap-name">{{ .skill.name }}</span>
+  <span class="sl-meter" role="img" aria-label="{{ $on }} of 5">{{ range seq 5 }}<i{{ if le . $on }} class="on"{{ end }}></i>{{ end }}</span>
+</div>

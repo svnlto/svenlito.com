@@ -25,11 +25,14 @@ devbox provides hugo, node, just, and pre-commit. Auto-loads via direnv
 ## Architecture
 
 - `data/cv.yaml` — all CV content (single source of truth)
-- `layouts/index.html` — page shell, `<head>`, inline CSS, email-reveal script
-- `layouts/_partials/` — section-header, skill-row, experience-entry, earlier-role, oss-entry, tag-group, cert-group
+- `data/tokens.json` — design tokens, copied verbatim from the "Sven Lito" Claude Design System artifact; `_partials/tokens.html` turns them into CSS custom properties (day, night, print)
+- `layouts/index.html` — page shell, `<head>`, inline component CSS (mirrors the artifact's `bundle.css`), theme toggle, email-reveal and print scripts
+- `layouts/_partials/` — section-head, work-row, list-row, capability-row, oss-entry, tag-group (one per design-system component), plus schema/schema-date for JSON-LD
 - `content/_index.md` — front matter only (title)
 - `hugo.toml` — site config; Cloudflare Web Analytics token
-- `static/fonts/` — self-hosted woff2 (no CDN)
+- `static/fonts/` — self-hosted IBM Plex Sans/Mono woff2 (no CDN)
+
+Themes: day by default, night from `prefers-color-scheme`, overridden by the toggle (`data-theme` on `<html>`, stored in `localStorage`). Print and `?pdf` are always day with every work row open.
 
 ## Deploy
 

@@ -1,0 +1,22 @@
+{{- /* "Mar 2025 — Mar 2026" -> "2025 — 26"; "Mar 2026 — Present" -> "2026 —"; same year -> "2024" */ -}}
+{{- $d := split .dates "—" -}}
+{{- $sy := substr (trim (index $d 0) " ") -4 -}}
+{{- $e := trim (index $d 1) " " -}}
+{{- $years := printf "%s —" $sy -}}
+{{- if not .present -}}
+  {{- $ey := substr $e -4 -}}
+  {{- $years = cond (eq $sy $ey) $sy (printf "%s — %s" $sy (substr $ey 2)) -}}
+{{- end -}}
+<details class="sl-work"{{ if .present }} open{{ end }}>
+  <summary class="sl-work-head">
+    <span class="sl-meta sl-work-years">{{ if .present }}<span class="sl-now" role="img" aria-label="Current role"></span>{{ end }}{{ $years }}</span>
+    <span class="sl-work-co">{{ .company }}</span>
+    <span class="sl-work-role">{{ .title }}{{ with .accent }}, {{ . }}{{ end }}</span>
+    <span class="sl-meta sl-work-place">{{ .location }}</span>
+    <span class="sl-work-ind" aria-hidden="true"></span>
+  </summary>
+  <div class="sl-work-body">
+    <div class="sl-label sl-work-meta">{{ .dates }} · {{ .descriptor }}</div>
+    {{ range .body }}<p>{{ . }}</p>{{ end }}
+  </div>
+</details>

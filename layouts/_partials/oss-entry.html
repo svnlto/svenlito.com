@@ -1,4 +1,5 @@
-<div class="oss">
-  <p class="oss-role">{{ .role }}</p>
-  <p class="oss-line"><span class="oss-name">{{ .name }}</span> — {{ .desc }}</p>
+<div class="sl-oss">
+  <div class="sl-label">{{ .role }}</div>
+  <div class="sl-oss-name">{{ with .href }}<a class="sl-link" href="{{ . }}">{{ $.name }}</a>{{ else }}{{ .name }}{{ end }}</div>
+  <p>{{ strings.FirstUpper .desc }}</p>
 </div>

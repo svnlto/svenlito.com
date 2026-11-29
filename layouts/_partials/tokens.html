@@ -1,0 +1,14 @@
+{{- /* CSS custom properties from data/tokens.json (copied from the Sven Lito design system artifact). Pass "light" or "dark". */ -}}
+{{- $theme := . -}}
+{{- $t := hugo.Data.tokens -}}
+{{- range $t.color.tokens -}}
+  {{- $v := .value -}}
+  {{- if reflect.IsMap $v }}{{ $v = index $v $theme }}{{ end -}}
+  --{{ .name }}: {{ replaceRE `^\{(.+)\}$` "var(--$1)" $v | safeHTML }};
+{{- end -}}
+{{- if eq $theme "light" -}}
+  {{- range slice "spacing" "radius" "stroke" "layout" -}}
+    {{- range (index $t .).tokens }}--{{ .name }}: {{ .value | safeHTML }};{{ end -}}
+  {{- end -}}
+  {{- range $k, $v := $t.type.families }}--font-{{ $k }}: {{ $v | safeHTML }};{{ end -}}
+{{- end -}}

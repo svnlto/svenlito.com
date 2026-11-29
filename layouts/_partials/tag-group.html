@@ -1,7 +1,4 @@
-<div class="tg">
-  <p class="tg-heading">{{ .heading }}</p>
-  <p class="tg-sub">{{ .sublabel }}</p>
-  <div class="tg-pills">
-    {{ range .tags }}<span class="pill">{{ . }}</span>{{ end }}
-  </div>
+<div class="sl-tags">
+  <div class="sl-tags-head"><b>{{ .heading }}</b>{{ with .sublabel }}<span class="sl-label">{{ . }}</span>{{ end }}</div>
+  <ul class="sl-tags-list">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
 </div>
